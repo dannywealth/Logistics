@@ -1,0 +1,34 @@
+import Image from "next/image";
+import { benefits } from "@/content/home";
+import { Stats } from "./Stats";
+
+export function Why() {
+  return (
+    <section className="section why" id="about">
+      <div className="wrap why-grid">
+        <div className="why-photo" data-reveal="photo">
+          <Image
+            src="/images/van-loading.webp"
+            alt="Courier loading parcels into the back of a full delivery van"
+            fill
+            sizes="(max-width: 900px) 100vw, 45vw"
+          />
+        </div>
+        <div className="why-block">
+          <h2 data-reveal>
+            <span>WHY BUSINESSES TRUST US TO MOVE WHAT MATTERS.</span>
+          </h2>
+          <ul>
+            {benefits.map((b) => (
+              <li key={b.title}>
+                <h3>{b.title}</h3>
+                <p>{b.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <Stats />
+      </div>
+    </section>
+  );
+}
