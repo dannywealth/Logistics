@@ -35,7 +35,7 @@ export function Booking({ defaultSpeed = "same-day" }: { defaultSpeed?: SpeedId 
     <section className="section booking" id="book">
       <div className="wrap">
         <h2 data-reveal>
-          <span>LET’S GET YOUR DELIVERY MOVING.</span>
+          <span>Let’s get your delivery moving.</span>
         </h2>
         <div className="booking-grid">
           <div className="panel">
@@ -118,7 +118,7 @@ export function Booking({ defaultSpeed = "same-day" }: { defaultSpeed?: SpeedId 
                         <LoaderCircle className="spin" aria-hidden="true" /> Preparing your request
                       </>
                     ) : (
-                      "GET DELIVERY QUOTE"
+                      "Get delivery quote"
                     )}
                   </button>
                   <p role="status" className={state === "error" ? "form-error" : "visually-hidden"}>

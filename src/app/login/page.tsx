@@ -14,10 +14,10 @@ export default function LoginPage() {
         <p className="lead">You do not need an account to book a delivery or track a shipment.</p>
         <div className="btn-row" style={{ marginTop: 32 }}>
           <Link href="/#book" className="btn btn-primary">
-            BOOK A DELIVERY
+            Book a delivery
           </Link>
           <Link href="/track" className="btn btn-outline">
-            TRACK YOUR SHIPMENT
+            Track your shipment
           </Link>
         </div>
       </div>

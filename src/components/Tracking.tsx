@@ -54,7 +54,7 @@ export function Tracking({ initialNumber, headingLevel: H = "h2" }: { initialNum
       <div className="wrap tracking-grid">
         <div>
           <H data-reveal>
-            <span>YOUR DELIVERY. ALWAYS WITHIN REACH.</span>
+            <span>Your delivery. <em>Always within reach.</em></span>
           </H>
           <p className="lead">Stay informed at every stage of your delivery journey.</p>
         </div>

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: { siteName: site.fullName, locale: "en_NG", type: "website", images: ["/images/same-day.webp"] },
 };
 
-export const viewport: Viewport = { themeColor: "#101D35" };
+export const viewport: Viewport = { themeColor: "#f7f6f1" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

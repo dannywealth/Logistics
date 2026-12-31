@@ -1,59 +1,97 @@
 "use client";
 
 import Link from "next/link";
+import type { CSSProperties } from "react";
+import { LogoMark } from "./Logo";
+import { Barcode } from "./ShippingLabel";
 import { useInView } from "./useInView";
 
-// Isometric cartons: [column, row, turns], listed back to front in falling order.
-const boxes: [number, number, number][] = [
-  [0, 0, -14],
-  [2, 0, 9],
-  [4, 0, -7],
-  [1, 1, 12],
-  [3, 1, -10],
-  [2, 2, 16],
+/**
+ * A pyramid of cartons builds up over the text, then topples to uncover the buttons.
+ * x, row: place in the pyramid, in box widths. to: where it lands [across, down, turn in degrees].
+ * wait: when it starts to fall, in seconds after the pyramid is complete.
+ */
+type Carton = { x: number; row: number; code?: string; yaw?: number; to: [number, number, number]; wait: number };
+const cartons: Carton[] = [
+  { x: -1.5, row: 0, to: [-1.75, 0.42, -24], wait: 0.95 },
+  { x: -0.5, row: 0, code: "KAN", to: [-2.6, 2, -120], wait: 0.8 },
+  { x: 0.5, row: 0, code: "LOS", to: [0, 0, 0], wait: 0 },
+  { x: 1.5, row: 0, to: [0, 0, 0], wait: 0 },
+  { x: -1, row: 1, to: [-2.8, 3.2, -170], wait: 0.6 },
+  { x: 0, row: 1, code: "ABV", to: [-1.2, 3.2, -100], wait: 0.7 },
+  { x: 1, row: 1, to: [3, 3.2, 150], wait: 0.45 },
+  { x: -0.5, row: 2, code: "PHC", to: [-3.4, 4.2, -210], wait: 0.35 },
+  { x: 0.5, row: 2, to: [3.2, 4.2, 190], wait: 0.2 },
+  { x: 0, row: 3, code: "ENU", yaw: 24, to: [2.6, 5.4, 230], wait: 0 },
 ];
 
-function Carton() {
+function Box({ x, row, code, yaw = 0, to, wait }: Carton) {
+  const style = {
+    "--x": x,
+    "--row": row,
+    "--yaw": `${yaw}deg`,
+    "--tx": to[0],
+    "--ty": to[1],
+    "--turn": `${to[2]}deg`,
+    "--wait": `${wait}s`,
+    zIndex: row + 1,
+  } as CSSProperties;
   return (
-    <>
-      <path d="M0 0 80 -40 160 0 80 40z" fill="#FF8A50" />
-      <path d="M0 0 80 40V130L0 90z" fill="#FF6B24" />
-      <path d="M160 0 80 40V130L160 90z" fill="#D9500F" />
-      <path d="M34 -17 114 23V41L126 35V17L46 -23z" fill="#FFC9AE" />
-      <path d="M12 38 52 58V92L12 72z" fill="#fff" />
-      <path d="M17 47 47 62M17 54 47 69M17 61 36 70.5" stroke="#101D35" strokeWidth="2.5" fill="none" />
-    </>
+    <div className="box" style={style}>
+      <div className="box-across">
+        <div className="box-down">
+          <div className="box-cube">
+            <span className="box-face box-front">
+              {code ? (
+                <>
+                  <span className="box-label">
+                    <Barcode text={code} />
+                    <b>{code}</b>
+                  </span>
+                  <svg className="box-marks" viewBox="0 0 40 24">
+                    <path d="M8 22V5M3 10l5-6 5 6M24 22V5M19 10l5-6 5 6M1 23h30" />
+                  </svg>
+                </>
+              ) : (
+                <span className="box-print">
+                  <LogoMark size={100} />
+                </span>
+              )}
+            </span>
+            <span className="box-face box-back" />
+            <span className="box-face box-left" />
+            <span className="box-face box-right" />
+            <span className="box-face box-top" />
+            <span className="box-face box-bottom" />
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
 export function FinalCta() {
-  const [ref, inView] = useInView<HTMLElement>({ threshold: 0.4 });
+  const [ref, inView] = useInView<HTMLElement>({ threshold: 0.45 });
   return (
     <section className="final-cta" ref={ref} data-run={inView}>
-      <div className="wrap">
-        <div className="final-copy">
-          <h2 data-reveal>
-            <span>READY TO MOVE SOMETHING IMPORTANT?</span>
-          </h2>
-          <p className="lead">Let us handle the logistics while you focus on what matters most.</p>
-          <div className="btn-row">
-            <Link href="/#book" className="btn btn-primary btn-large">
-              BOOK A DELIVERY
-            </Link>
-            <Link href="/contact" className="btn btn-ghost btn-large">
-              TALK TO OUR TEAM
-            </Link>
-          </div>
+      <div className="wrap final-copy">
+        <h2>
+          Ready to move something <em>important?</em>
+        </h2>
+        <p className="lead">Let us handle the logistics while you focus on what matters most.</p>
+        <div className="btn-row">
+          <Link href="/#book" className="btn btn-primary btn-large">
+            Book a delivery
+          </Link>
+          <Link href="/contact" className="btn btn-outline btn-large">
+            Talk to our team
+          </Link>
         </div>
-        <svg className="cartons" viewBox="-10 -60 500 420" aria-hidden="true">
-          {boxes.map(([c, r, turn], i) => (
-            <g key={i} transform={`translate(${c * 80} ${220 - r * 92})`}>
-              <g className="carton" style={{ "--i": i, "--turn": `${turn}deg` } as React.CSSProperties}>
-                <Carton />
-              </g>
-            </g>
-          ))}
-        </svg>
+      </div>
+      <div className="boxes" aria-hidden="true">
+        {cartons.map((c) => (
+          <Box key={`${c.x}-${c.row}`} {...c} />
+        ))}
       </div>
     </section>
   );

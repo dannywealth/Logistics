@@ -44,7 +44,7 @@ export function HowItWorks() {
     <section className="section how" id="how-it-works">
       <div className="wrap">
         <h2 data-reveal>
-          <span>DELIVERY MADE SIMPLE.</span>
+          <span>Delivery made simple.</span>
         </h2>
         <ol className="steps" ref={ref} data-run={inView}>
           {steps.map((s, i) => (

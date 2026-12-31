@@ -49,12 +49,9 @@ export function Coverage() {
   return (
     <section className="section coverage" id="coverage">
       <div className="wrap">
-        <div className="coverage-photo">
-          <Image src="/images/lagos.webp" alt="Aerial view of Victoria Island and the lagoon in Lagos" fill sizes="(max-width: 1400px) 100vw, 1360px" />
-          <h2 data-reveal>
-            <span>FROM LAGOS TO EVERY CORNER OF NIGERIA.</span>
-          </h2>
-        </div>
+        <h2 data-reveal>
+          <span>From Lagos to every corner of Nigeria.</span>
+        </h2>
         <div className="coverage-panel" ref={ref}>
           <svg className="map" viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} role="img" aria-label={`Map of Nigeria showing ${servedCities.map((c) => c.name).join(", ")}`}>
             <path d={NIGERIA_DOTS} className="map-dots" />
@@ -68,7 +65,7 @@ export function Coverage() {
                   <circle cx={p.x} cy={p.y} r="6" />
                   <text
                     x={c === hub ? p.x : p.x + (left ? -14 : 14)}
-                    y={c === hub ? p.y + 32 : p.y + 6}
+                    y={c === hub ? p.y + 40 : p.y + 6}
                     textAnchor={c === hub ? "middle" : left ? "end" : "start"}
                   >
                     {c.name}
@@ -113,7 +110,7 @@ export function Coverage() {
                   {error}
                 </p>
               )}
-              <button className="btn btn-primary">CHECK DELIVERY AVAILABILITY</button>
+              <button className="btn btn-primary">Check delivery availability</button>
               <p role="status" className="coverage-answer">
                 {checked?.city && (
                   <>
@@ -132,6 +129,9 @@ export function Coverage() {
               </p>
             </form>
           </div>
+        </div>
+        <div className="coverage-photo">
+          <Image src="/art/lagos.webp" alt="Halftone print of an aerial view over Lagos" fill unoptimized />
         </div>
       </div>
     </section>

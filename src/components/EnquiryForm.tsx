@@ -77,7 +77,7 @@ export function EnquiryForm() {
                 <LoaderCircle className="spin" aria-hidden="true" /> Sending
               </>
             ) : (
-              "REQUEST A QUOTE"
+              "Request a quote"
             )}
           </button>
           <p role="status" className={state === "error" ? "form-error" : "visually-hidden"}>

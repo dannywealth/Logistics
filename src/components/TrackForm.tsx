@@ -2,7 +2,6 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Package } from "lucide-react";
 
 /** Hero widget. Hands the number to the full tracking page. */
 export function TrackForm() {
@@ -19,9 +18,6 @@ export function TrackForm() {
         router.push(`/track?number=${encodeURIComponent(number)}`);
       }}
     >
-      <span className="track-widget-icon">
-        <Package aria-hidden="true" />
-      </span>
       <div className="track-widget-field">
         <label htmlFor="hero-track">Shipment tracking number</label>
         <input
@@ -41,7 +37,7 @@ export function TrackForm() {
           </p>
         )}
       </div>
-      <button className="btn btn-primary">Track Shipment</button>
+      <button className="btn btn-outline">Track Shipment</button>
     </form>
   );
 }

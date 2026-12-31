@@ -1,27 +1,17 @@
-import Image from "next/image";
 import Link from "next/link";
 import { TrackForm } from "./TrackForm";
+import { Traffic } from "./Traffic";
 
 export function Hero() {
   return (
     <section className="hero">
-      <div className="hero-stage" aria-hidden="true">
-        <Image src="/images/hero-street.webp" alt="" fill priority sizes="140vw" className="hero-street" />
-        <div className="hero-rider">
-          <Image src="/images/hero-rider.webp" alt="" width={960} height={790} priority sizes="(max-width: 700px) 90vw, 50vw" />
-        </div>
+      <div className="dot-strip" aria-hidden="true">
+        <i />
       </div>
-      <div className="wrap hero-content">
+      <div className="wrap hero-copy">
+        <p className="eyebrow">Reliable logistics. Nationwide reach. Real-time visibility.</p>
         <h1>
-          <span className="line">
-            <span>DELIVERING MORE</span>
-          </span>{" "}
-          <span className="line">
-            <span>THAN PACKAGES.</span>
-          </span>{" "}
-          <span className="line">
-            <span>DELIVERING TRUST.</span>
-          </span>
+          Delivering more than packages. <em>Delivering trust.</em>
         </h1>
         <p className="hero-text">
           From local deliveries to nationwide logistics, we move your packages, products and business forward with
@@ -29,16 +19,20 @@ export function Hero() {
         </p>
         <div className="btn-row">
           <Link href="#book" className="btn btn-primary">
-            BOOK A DELIVERY
+            Book a delivery
           </Link>
-          <Link href="#track" className="btn btn-ghost">
-            TRACK YOUR SHIPMENT
+          <Link href="#track" className="btn btn-outline">
+            Track your shipment
           </Link>
         </div>
-      </div>
-      <div className="wrap hero-track">
         <TrackForm />
-        <p className="hero-trust">Reliable logistics. Nationwide reach. Real-time visibility.</p>
+      </div>
+      <div className="panorama" aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/art/skyline.svg" alt="" width={1600} height={560} fetchPriority="high" />
+        <Traffic />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/art/skyline-front.svg" alt="" width={1600} height={560} />
       </div>
     </section>
   );

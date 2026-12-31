@@ -9,7 +9,7 @@ export function Services() {
       <div className="wrap">
         <div className="section-head">
           <h2 data-reveal>
-            <span>LOGISTICS SOLUTIONS BUILT AROUND YOU.</span>
+            <span>Logistics solutions built around you.</span>
           </h2>
           <p>
             Whether it’s a single package or an entire business operation, we have the logistics solutions to move it.
@@ -18,13 +18,10 @@ export function Services() {
         <ul className="service-grid">
           {services.map((s) => (
             <li key={s.slug} className="service-card" data-reveal="card">
-              <Image
-                src={s.image}
-                alt={s.alt}
-                fill
-                sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 700px"
-                style={{ objectPosition: s.focus }}
-              />
+              <div className="service-art">
+                <Image src={s.print} alt={s.alt} fill unoptimized style={{ objectPosition: s.focus }} />
+                <Image src={s.image} alt="" fill sizes="50vw" className="service-photo" style={{ objectPosition: s.focus }} />
+              </div>
               <div className="service-body">
                 <h3>{s.title}</h3>
                 <p>{s.description}</p>

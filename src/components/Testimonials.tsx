@@ -8,7 +8,7 @@ export function Testimonials() {
       <div className="wrap">
         <div className="section-head">
           <h2 data-reveal>
-            <span>TRUSTED TO DELIVER.</span>
+            <span>Trusted to deliver.</span>
           </h2>
           {placeholders && <p>These are placeholders. Genuine customer reviews will appear here.</p>}
         </div>

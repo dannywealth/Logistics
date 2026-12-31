@@ -12,7 +12,7 @@ export function Faq() {
       <div className="wrap faq-grid">
         <div>
           <h2 data-reveal>
-            <span>FREQUENTLY ASKED QUESTIONS</span>
+            <span>Frequently asked questions</span>
           </h2>
           <p className="lead">
             Can’t find your answer? <Link href="/contact">Talk to our team</Link>

@@ -1,4 +1,5 @@
-export type Service = { slug: string; title: string; description: string; image: string; alt: string; focus?: string };
+/** `print` is the halftone version shown on the home page; hovering uncovers `image`. */
+export type Service = { slug: string; title: string; description: string; image: string; print: string; alt: string; focus?: string };
 
 export const services: Service[] = [
   {
@@ -6,6 +7,7 @@ export const services: Service[] = [
     title: "Same-Day Delivery",
     description: "Fast and dependable delivery for urgent packages within supported locations.",
     image: "/images/same-day.webp",
+    print: "/art/same-day.webp",
     alt: "Dispatch rider carrying a branded orange delivery box through city traffic at night",
   },
   {
@@ -13,6 +15,7 @@ export const services: Service[] = [
     title: "Nationwide Delivery",
     description: "Reliable package transportation across major Nigerian cities and states.",
     image: "/images/truck.webp",
+    print: "/art/truck.webp",
     alt: "Yellow long-haul truck loaded with goods on a highway",
     focus: "68% 60%",
   },
@@ -22,6 +25,7 @@ export const services: Service[] = [
     description:
       "End-to-end logistics support for online businesses, including storage, order processing, packaging and delivery.",
     image: "/images/cartons.webp",
+    print: "/art/cartons.webp",
     alt: "Cartons stacked on a pallet, ready for dispatch",
   },
   {
@@ -29,6 +33,7 @@ export const services: Service[] = [
     title: "Corporate Logistics",
     description: "Dedicated logistics solutions for organisations, institutions and enterprise operations.",
     image: "/images/handshake.webp",
+    print: "/art/handshake.webp",
     alt: "Two business people shaking hands in an office",
     focus: "55% 50%",
   },
@@ -37,6 +42,7 @@ export const services: Service[] = [
     title: "Haulage and Freight",
     description: "Efficient transportation of bulk goods and commercial shipments.",
     image: "/images/freight.webp",
+    print: "/art/freight.webp",
     alt: "Rows of freight containers seen from above",
   },
   {
@@ -44,7 +50,8 @@ export const services: Service[] = [
     title: "Warehousing and Distribution",
     description: "Secure storage, inventory management and organised distribution solutions.",
     image: "/images/warehouse.webp",
-    alt: "Warehouse worker in an orange vest carrying a carton in front of stacked goods",
-    focus: "50% 70%",
+    print: "/art/warehouse.webp",
+    alt: "Orange forklift beside racks of packed goods in a warehouse",
+    focus: "30% 60%",
   },
 ];

@@ -8,15 +8,15 @@ export function Why() {
       <div className="wrap why-grid">
         <div className="why-photo" data-reveal="photo">
           <Image
-            src="/images/van-loading.webp"
-            alt="Courier loading parcels into the back of a full delivery van"
+            src="/images/warehouse-worker.webp"
+            alt="Warehouse worker in an orange vest carrying a carton in front of stacked goods"
             fill
             sizes="(max-width: 900px) 100vw, 45vw"
           />
         </div>
         <div className="why-block">
           <h2 data-reveal>
-            <span>WHY BUSINESSES TRUST US TO MOVE WHAT MATTERS.</span>
+            <span>Why businesses trust us to move what matters.</span>
           </h2>
           <ul>
             {benefits.map((b) => (

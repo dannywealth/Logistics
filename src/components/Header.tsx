@@ -54,7 +54,7 @@ export function Header() {
           <Link href="/login" className="header-login">
             Login
           </Link>
-          <Link href="/#book" className="btn btn-primary btn-small" onClick={close}>
+          <Link href="/#book" className="btn btn-outline btn-small" onClick={close}>
             Get a Quote
           </Link>
           <button
@@ -80,7 +80,7 @@ export function Header() {
           </li>
         </ul>
         <Link href="/#book" className="btn btn-primary" onClick={close}>
-          BOOK A DELIVERY
+          Book a delivery
         </Link>
       </nav>
     </header>

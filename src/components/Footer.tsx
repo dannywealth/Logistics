@@ -8,6 +8,9 @@ export function Footer() {
   const { contact } = site;
   return (
     <footer className="footer">
+      <div className="dot-strip" aria-hidden="true">
+        <i />
+      </div>
       <div className="wrap">
         <div className="footer-grid">
           <div className="footer-about">

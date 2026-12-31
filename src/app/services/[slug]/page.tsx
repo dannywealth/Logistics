@@ -33,10 +33,10 @@ export default async function ServicePage({ params }: Props) {
             <p className="lead">{service.description}</p>
             <div className="btn-row">
               <Link href="#book" className="btn btn-primary">
-                BOOK A DELIVERY
+                Book a delivery
               </Link>
               <Link href="/contact" className="btn btn-outline">
-                TALK TO OUR TEAM
+                Talk to our team
               </Link>
             </div>
           </div>

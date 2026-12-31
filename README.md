@@ -25,7 +25,8 @@ All business content is in `src/content`.
 | Brand colours, radii, spacing | top of `src/app/globals.css` |
 
 Changing the name updates the logo text, footer wordmark, titles and copy. The mark is in
-`src/components/Logo.tsx`; it is also part of `hero-rider.webp` and `same-day.webp`.
+`src/components/Logo.tsx`; it is also part of `same-day.webp`, its halftone print, and the truck
+in `src/components/Traffic.tsx`.
 
 ## Connect a backend
 
@@ -44,9 +45,19 @@ Copy `.env.example` to `.env.local`.
 Types are in `src/lib/types.ts`. Validation in `src/lib/validation.ts` runs in the browser and again
 on the server. Add rate limiting or bot protection when you connect the webhooks.
 
+## Look
+
+Off-white paper, navy ink, orange and blue. Instrument Serif for headings, Manrope for text, Geist Mono
+for small data. Colours, radii and fonts are variables at the top of `src/app/globals.css`.
+
+- Hero panorama: drawn by `node scripts/skyline.mjs`, which writes `public/art/skyline*.svg`. The moving
+  vehicles are in `src/components/Traffic.tsx`.
+- Final section cartons: positions and landing spots are the list at the top of `src/components/FinalCta.tsx`.
+- With reduced motion on, vehicles stand still and the cartons show their final positions.
+
 ## Photography
 
-Photos are from Unsplash and Pexels, stored in `public/images`. The hero rider was cut out so it can move
-separately from the street, and the delivery box was recoloured with the brand mark. Lettering was
-removed from one truck. Replace them with your own vehicles, riders and warehouse when you can,
-keeping the same file names.
+Photos are from Unsplash and Pexels, stored in `public/images`. The delivery box was recoloured with the
+brand mark and lettering was removed from one truck. Replace them with your own vehicles, riders and
+warehouse when you can, keeping the same file names. The services on the home page show halftone prints of
+the photos from `public/art`; make a new print with `scripts/halftone.py` (usage is at the top of the file).

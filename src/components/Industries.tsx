@@ -11,7 +11,7 @@ export function Industries() {
     <section className="section" id="industries">
       <div className="wrap">
         <h2 data-reveal>
-          <span>POWERING MOVEMENT ACROSS INDUSTRIES.</span>
+          <span>Powering movement across industries.</span>
         </h2>
         <div className="industries">
           <div className="industry-stage" aria-hidden="true">

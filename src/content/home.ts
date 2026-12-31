@@ -8,10 +8,10 @@ export const benefits = [
 ];
 
 export const steps = [
-  { title: "BOOK YOUR DELIVERY", text: "Submit your delivery request online." },
-  { title: "WE PICK IT UP", text: "Our delivery team collects your package from the pickup location." },
-  { title: "TRACK YOUR PACKAGE", text: "Monitor your shipment as it moves through the delivery process." },
-  { title: "DELIVERED WITH CARE", text: "Your package arrives safely at its destination." },
+  { title: "Book your delivery", text: "Submit your delivery request online." },
+  { title: "We pick it up", text: "Our delivery team collects your package from the pickup location." },
+  { title: "Track your package", text: "Monitor your shipment as it moves through the delivery process." },
+  { title: "Delivered with care", text: "Your package arrives safely at its destination." },
 ];
 
 export const industries = [
@@ -96,7 +96,7 @@ export const testimonials: Testimonial[] = [
 export const faqs = [
   {
     q: "How do I book a delivery?",
-    a: "Fill in the booking form with your pickup location, destination, package details and preferred speed, then choose Get Delivery Quote. Our team will confirm the price and pickup with you.",
+    a: "Fill in the booking form with your pickup location, destination, package details and preferred speed, then choose Get delivery quote. Our team will confirm the price and pickup with you.",
   },
   {
     q: "How can I track my shipment?",
