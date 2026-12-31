@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { services } from "@/content/services";
+import { PlayText } from "./PlayText";
 
 export function Services() {
   return (
@@ -9,7 +10,7 @@ export function Services() {
       <div className="wrap">
         <div className="section-head">
           <h2 data-reveal>
-            <span>Logistics solutions built around you.</span>
+            <PlayText text="Logistics solutions built around you." />
           </h2>
           <p>
             Whether it’s a single package or an entire business operation, we have the logistics solutions to move it.

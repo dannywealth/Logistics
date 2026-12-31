@@ -8,6 +8,7 @@ import { placeCode } from "@/content/coverage";
 import { trackShipment } from "@/lib/api";
 import { sampleNumbers } from "@/lib/sample-shipments";
 import { stages, type TrackingResult } from "@/lib/types";
+import { PlayText } from "./PlayText";
 
 const TZ = "Africa/Lagos";
 const day = (iso: string) =>
@@ -54,7 +55,7 @@ export function Tracking({ initialNumber, headingLevel: H = "h2" }: { initialNum
       <div className="wrap tracking-grid">
         <div>
           <H data-reveal>
-            <span>Your delivery. <em>Always within reach.</em></span>
+            <PlayText text="Your delivery. *Always within reach.*" />
           </H>
           <p className="lead">Stay informed at every stage of your delivery journey.</p>
         </div>

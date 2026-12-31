@@ -31,12 +31,16 @@ export const site = {
   ],
 };
 
-/** Set `value` to a real, verified number (e.g. 12000). `null` shows [X]. */
+/**
+ * SAMPLE FIGURES. Replace each `value` with a verified number (`null` shows [X]),
+ * then set `statsAreSamples` to false to remove the note under them.
+ */
+export const statsAreSamples = true;
 export const stats: { value: number | null; suffix: string; label: string }[] = [
-  { value: null, suffix: "+", label: "Deliveries Completed" },
-  { value: null, suffix: "+", label: "Business Customers" },
-  { value: null, suffix: "+", label: "Cities Covered" },
-  { value: null, suffix: "%", label: "Delivery Success Rate" },
+  { value: 48500, suffix: "+", label: "Deliveries Completed" },
+  { value: 320, suffix: "+", label: "Business Customers" },
+  { value: 10, suffix: "+", label: "Cities Covered" },
+  { value: 98, suffix: "%", label: "Delivery Success Rate" },
 ];
 
 export const nav = [

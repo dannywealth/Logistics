@@ -176,3 +176,17 @@ for (const width of [320, 390, 768, 1024, 1280, 1440, 1920]) {
     expect(errors).toEqual([]);
   });
 }
+
+test("heading letters turn into objects under the mouse and come back", async ({ page }) => {
+  await page.goto("/");
+  const heading = page.getByRole("heading", { name: "Delivering more than packages. Delivering trust." });
+  const box = (await heading.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 4, { steps: 3 });
+  await expect(heading.locator("[data-on] img").first()).toBeVisible();
+  await page.mouse.move(2, 2);
+  await expect(heading.locator("[data-on]")).toHaveCount(0);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 4, { steps: 3 });
+  await expect(heading.locator("[data-on]")).toHaveCount(0);
+});

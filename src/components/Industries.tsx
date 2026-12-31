@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { industries } from "@/content/home";
+import { PlayText } from "./PlayText";
 
 /** Desktop: list rows swap one large photo. Mobile: each row carries its own photo. */
 export function Industries() {
@@ -11,7 +12,7 @@ export function Industries() {
     <section className="section" id="industries">
       <div className="wrap">
         <h2 data-reveal>
-          <span>Powering movement across industries.</span>
+          <PlayText text="Powering movement across industries." />
         </h2>
         <div className="industries">
           <div className="industry-stage" aria-hidden="true">

@@ -11,6 +11,7 @@ import { ShippingLabel } from "./ShippingLabel";
 import { SubmissionResult } from "./SubmissionResult";
 import { useSubmission } from "./useSubmission";
 import { WeightStepper } from "./WeightStepper";
+import { PlayText } from "./PlayText";
 
 const empty = { pickup: "", destination: "", packageType: "", name: "", phone: "", email: "" };
 
@@ -35,7 +36,7 @@ export function Booking({ defaultSpeed = "same-day" }: { defaultSpeed?: SpeedId 
     <section className="section booking" id="book">
       <div className="wrap">
         <h2 data-reveal>
-          <span>Let’s get your delivery moving.</span>
+          <PlayText text="Let’s get your delivery moving." />
         </h2>
         <div className="booking-grid">
           <div className="panel">

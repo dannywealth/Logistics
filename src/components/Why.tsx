@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { benefits } from "@/content/home";
 import { Stats } from "./Stats";
+import { PlayText } from "./PlayText";
 
 export function Why() {
   return (
@@ -16,7 +17,7 @@ export function Why() {
         </div>
         <div className="why-block">
           <h2 data-reveal>
-            <span>Why businesses trust us to move what matters.</span>
+            <PlayText text="Why businesses trust us to move what matters." />
           </h2>
           <ul>
             {benefits.map((b) => (

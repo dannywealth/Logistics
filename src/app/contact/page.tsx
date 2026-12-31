@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { site, telLink, whatsappLink } from "@/content/site";
+import { PlayText } from "@/components/PlayText";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -14,13 +15,20 @@ export default function ContactPage() {
     <section className="section page booking">
       <div className="wrap split">
         <div>
-          <h1>Talk to our team</h1>
+          <h1>
+            <PlayText text="Talk to our team" />
+          </h1>
           <p className="lead">
             Tell us what your business needs to move and we will prepare a quote. For a single package, the booking form
             is quicker.
           </p>
           <div className="btn-row">
-            <a className="btn btn-outline" href={whatsappLink("Hello, I would like to talk to your team.")} target="_blank" rel="noreferrer">
+            <a
+              className="btn btn-outline"
+              href={whatsappLink("Hello, I would like to talk to your team.")}
+              target="_blank"
+              rel="noreferrer"
+            >
               <WhatsAppIcon /> Chat on WhatsApp
             </a>
           </div>

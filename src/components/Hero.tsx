@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { TrackForm } from "./TrackForm";
 import { Traffic } from "./Traffic";
+import { PlayText } from "./PlayText";
 
 export function Hero() {
   return (
@@ -11,7 +12,7 @@ export function Hero() {
       <div className="wrap hero-copy">
         <p className="eyebrow">Reliable logistics. Nationwide reach. Real-time visibility.</p>
         <h1>
-          Delivering more than packages. <em>Delivering trust.</em>
+          <PlayText text="Delivering more than packages. *Delivering trust.*" />
         </h1>
         <p className="hero-text">
           From local deliveries to nationwide logistics, we move your packages, products and business forward with

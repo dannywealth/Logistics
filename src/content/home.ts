@@ -54,7 +54,8 @@ export const industries = [
 ];
 
 /**
- * PLACEHOLDERS. Replace with genuine customer reviews, then set `placeholder: false`.
+ * SAMPLE REVIEWS with invented people. Replace them with genuine customer reviews and set
+ * `placeholder: false` on each; the note above the reviews goes once none are left.
  * Add `photo: "/images/..."` to show a customer photo instead of initials.
  */
 export type Testimonial = {
@@ -69,26 +70,49 @@ export type Testimonial = {
 
 export const testimonials: Testimonial[] = [
   {
-    name: "[Customer name]",
-    business: "[Online store name]",
-    initials: "CN",
-    review: "[A review from an online store about fulfilment or repeat deliveries goes here.]",
+    name: "Chiamaka Okafor",
+    business: "Ankara dress shop, Enugu",
+    initials: "CO",
+    review: "I pack orders in the morning and they are with my customers in Lagos and Abuja before they start asking.",
     category: "E-commerce",
     placeholder: true,
   },
   {
-    name: "[Customer name]",
-    initials: "CN",
-    review: "[A review from an individual sender about booking and receiving a package goes here.]",
+    name: "Tunde Adebayo",
+    initials: "TA",
+    review: "I sent my mother’s medicine from Ikeja to Ibadan and followed it on my phone the whole way.",
     category: "Individual",
     placeholder: true,
   },
   {
-    name: "[Customer name]",
-    business: "[Organisation name]",
-    initials: "CN",
-    review: "[A review from a corporate customer about scheduled dispatch or distribution goes here.]",
+    name: "Halima Bello",
+    business: "Office supplies distributor, Kano",
+    initials: "HB",
+    review: "Our branches now get their stock on the day we planned. One call sorts out any change.",
     category: "Corporate",
+    placeholder: true,
+  },
+  {
+    name: "Emeka Nwosu",
+    business: "Phone accessories store, Owerri",
+    initials: "EN",
+    review: "The rider called ahead, handled the cartons carefully and got a signature. My customers noticed.",
+    category: "E-commerce",
+    placeholder: true,
+  },
+  {
+    name: "Folake Ogunleye",
+    initials: "FO",
+    review: "I booked from my desk in Yaba at lunch and the birthday cake got to Lekki in one piece.",
+    category: "Individual",
+    placeholder: true,
+  },
+  {
+    name: "Ibrahim Musa",
+    business: "Building materials supplier, Kaduna",
+    initials: "IM",
+    review: "We move heavy goods every week. The price we agree is the price we pay, and the truck shows up.",
+    category: "Haulage",
     placeholder: true,
   },
 ];

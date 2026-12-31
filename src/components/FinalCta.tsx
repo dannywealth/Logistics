@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import { LogoMark } from "./Logo";
 import { Barcode } from "./ShippingLabel";
 import { useInView } from "./useInView";
+import { PlayText } from "./PlayText";
 
 /**
  * A pyramid of cartons builds up over the text, then topples to uncover the buttons.
@@ -76,7 +77,7 @@ export function FinalCta() {
     <section className="final-cta" ref={ref} data-run={inView}>
       <div className="wrap final-copy">
         <h2>
-          Ready to move something <em>important?</em>
+          <PlayText text="Ready to move something *important?*" />
         </h2>
         <p className="lead">Let us handle the logistics while you focus on what matters most.</p>
         <div className="btn-row">

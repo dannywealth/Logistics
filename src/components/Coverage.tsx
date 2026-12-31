@@ -7,6 +7,7 @@ import { findCity, servedCities } from "@/content/coverage";
 import { MAP_HEIGHT, MAP_WIDTH, NIGERIA_DOTS, project } from "@/content/nigeria-dots";
 import { whatsappLink } from "@/content/site";
 import { useInView } from "./useInView";
+import { PlayText } from "./PlayText";
 
 const hub = servedCities[0];
 const labelLeft = new Set(["Benin City", "Kaduna", "Warri", "Ibadan"]);
@@ -50,7 +51,7 @@ export function Coverage() {
     <section className="section coverage" id="coverage">
       <div className="wrap">
         <h2 data-reveal>
-          <span>From Lagos to every corner of Nigeria.</span>
+          <PlayText text="From Lagos to every corner of Nigeria." />
         </h2>
         <div className="coverage-panel" ref={ref}>
           <svg className="map" viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} role="img" aria-label={`Map of Nigeria showing ${servedCities.map((c) => c.name).join(", ")}`}>

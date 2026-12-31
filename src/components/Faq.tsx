@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import { faqs } from "@/content/home";
+import { PlayText } from "./PlayText";
 
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
@@ -12,7 +13,7 @@ export function Faq() {
       <div className="wrap faq-grid">
         <div>
           <h2 data-reveal>
-            <span>Frequently asked questions</span>
+            <PlayText text="Frequently asked questions" />
           </h2>
           <p className="lead">
             Can’t find your answer? <Link href="/contact">Talk to our team</Link>

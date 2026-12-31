@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Booking } from "@/components/Booking";
 import { HowItWorks } from "@/components/HowItWorks";
 import { services } from "@/content/services";
+import { PlayText } from "@/components/PlayText";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -29,7 +30,9 @@ export default async function ServicePage({ params }: Props) {
       <section className="section page">
         <div className="wrap split center">
           <div>
-            <h1>{service.title}</h1>
+            <h1>
+              <PlayText text={service.title} />
+            </h1>
             <p className="lead">{service.description}</p>
             <div className="btn-row">
               <Link href="#book" className="btn btn-primary">

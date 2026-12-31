@@ -17,10 +17,11 @@ All business content is in `src/content`.
 | What | File |
 | --- | --- |
 | Company name (working name: Sendam), phone, email, address, WhatsApp number, social links, login address | `site.ts` |
-| Statistics (`null` shows `[X]`) | `site.ts` |
+| Statistics (**sample figures now**; set `statsAreSamples` to `false` once real) | `site.ts` |
 | Cities served | `coverage.ts` |
 | Services | `services.ts` |
-| Benefits, steps, industries, testimonials, FAQs | `home.ts` |
+| Benefits, steps, industries, FAQs | `home.ts` |
+| Testimonials (**sample reviews with invented people now**; set `placeholder: false` on real ones) | `home.ts` |
 | Privacy policy and terms (placeholders) | `src/app/privacy`, `src/app/terms` |
 | Brand colours, radii, spacing | top of `src/app/globals.css` |
 
@@ -53,7 +54,10 @@ for small data. Colours, radii and fonts are variables at the top of `src/app/gl
 - Hero panorama: drawn by `node scripts/skyline.mjs`, which writes `public/art/skyline*.svg`. The moving
   vehicles are in `src/components/Traffic.tsx`.
 - Final section cartons: positions and landing spots are the list at the top of `src/components/FinalCta.tsx`.
-- With reduced motion on, vehicles stand still and the cartons show their final positions.
+- How it works: four animated scenes in `src/components/HowItWorks.tsx`. They play on scroll and replay on hover.
+- Main headings: letters turn into 3D objects under a mouse pointer (`src/components/PlayText.tsx`). The objects
+  are in `public/objects`, drawn by `scripts/objects`.
+- With reduced motion on, vehicles stand still, scenes and cartons show their final state, and headings stay as text.
 
 ## Photography
 
