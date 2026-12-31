@@ -57,6 +57,8 @@ for small data. Colours, radii and fonts are variables at the top of `src/app/gl
 - How it works: four animated scenes in `src/components/HowItWorks.tsx`. They play on scroll and replay on hover.
 - Main headings: letters turn into 3D objects under a mouse pointer (`src/components/PlayText.tsx`). The objects
   are in `public/objects`, drawn by `scripts/objects`.
+- Hero scroll: the page holds while a hillside rises over the city and the text blurs (`src/components/HeroScroll.tsx`).
+  The length of the hold is the `180svh` on `.hero-scroll`. Skipped on very short screens and with reduced motion.
 - With reduced motion on, vehicles stand still, scenes and cartons show their final state, and headings stay as text.
 
 ## Photography

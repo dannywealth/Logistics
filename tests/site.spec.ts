@@ -181,12 +181,36 @@ test("heading letters turn into objects under the mouse and come back", async ({
   await page.goto("/");
   const heading = page.getByRole("heading", { name: "Delivering more than packages. Delivering trust." });
   const box = (await heading.boundingBox())!;
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 4, { steps: 3 });
-  await expect(heading.locator("[data-on] img").first()).toBeVisible();
+  // Keep moving until the page is interactive, as a real pointer would.
+  await expect(async () => {
+    await page.mouse.move(box.x + box.width / 3, box.y + box.height / 4);
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 4, { steps: 3 });
+    await expect(heading.locator("[data-on] img").first()).toBeVisible({ timeout: 500 });
+  }).toPass();
   await page.mouse.move(2, 2);
   await expect(heading.locator("[data-on]")).toHaveCount(0);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 4, { steps: 3 });
   await expect(heading.locator("[data-on]")).toHaveCount(0);
+});
+
+test("hero holds while the hill rises, and stays still with reduced motion", async ({ page }) => {
+  const top = () => page.locator(".hill").evaluate((e) => Math.round(e.getBoundingClientRect().top));
+  const heading = page.getByRole("heading", { level: 1 });
+  await page.goto("/");
+  const start = await top();
+  const headingTop = (await heading.boundingBox())!.y;
+  await page.evaluate(() => scrollTo({ top: innerHeight * 0.75, behavior: "instant" }));
+  await expect.poll(top).toBeLessThan(start - 200);
+  expect((await heading.boundingBox())!.y).toBeCloseTo(headingTop, 0);
+
+  // Keyboard focus on a covered field brings it back into view.
+  await page.getByRole("link", { name: "Track your shipment" }).focus();
+  await page.keyboard.press("Tab");
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  expect(await page.locator(".hero-scroll").evaluate((e) => e.clientHeight - e.firstElementChild!.clientHeight)).toBe(0);
 });

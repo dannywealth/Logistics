@@ -287,6 +287,7 @@ svg {
 }
 /* Halftone strip with an orange segment travelling through the dots */
 .dot-strip {
+  flex: none;
   height: 28px;
   overflow: hidden;
   background: var(--navy);
@@ -355,6 +356,16 @@ svg {
   height: 68px;
   margin-inline: calc(var(--gutter) * -1);
   padding-inline: max(var(--gutter), calc((100% - 1440px) / 2 + var(--gutter)));
+  background: rgb(247 246 241 / 0.88);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: padding-inline 0.6s var(--ease);
+}
+/* Narrower while the hero is on screen, full width after it */
+body:has(.hero) .header:not([data-past-hero]) .header-bar {
+  padding-inline: max(var(--gutter), calc((100% - 1200px) / 2));
+}
+.header[data-open="true"] .header-bar {
   background: var(--paper);
 }
 .header-logo,
@@ -458,6 +469,33 @@ svg {
   padding-top: 72px;
   overflow: clip;
 }
+/* Pinned stretch: the hill rises over the city while the page is held */
+@media (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .js .hero-scroll {
+    height: 180svh;
+  }
+  .js .hero {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+}
+.hill {
+  --rise: 0;
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 0;
+  width: max(100%, 1080px, 125svh);
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, calc((1 - var(--rise)) * 65%));
+  pointer-events: none;
+}
+/* Someone tabbing back to the buttons or tracking field needs to read them */
+.hero-copy:has(:focus-visible) {
+  filter: none !important;
+}
 .hero-copy {
   position: relative;
   z-index: 1;
@@ -534,8 +572,9 @@ svg {
 }
 .panorama {
   position: relative;
+  flex: none;
   left: 50%;
-  width: max(100%, 1080px);
+  width: max(100%, 1080px, 125svh);
   margin-top: auto;
   transform: translateX(-50%);
 }
@@ -545,8 +584,7 @@ svg {
   width: 100%;
   height: auto;
 }
-.panorama img + svg,
-.panorama svg + img {
+.panorama svg {
   position: absolute;
   inset: 0;
 }
@@ -578,13 +616,14 @@ svg {
 }
 @media (min-width: 900px) {
   .panorama {
-    margin-top: -5.6vw;
-    margin-bottom: -2.4vw;
+    top: -5.6vw;
   }
 }
-@media (max-width: 899px) {
-  .hero {
-    min-height: 0;
+
+/* Small phones: keep the tracking button clear of the WhatsApp button */
+@media (max-width: 899px) and (max-height: 700px) {
+  .dot-strip {
+    display: none;
   }
 }
 

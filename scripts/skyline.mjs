@@ -1,5 +1,5 @@
 // Draws the hero panorama. Run `node scripts/skyline.mjs` after changing it.
-// Writes public/art/skyline.svg (behind the vehicles) and skyline-front.svg (in front).
+// Writes public/art/skyline.svg (the city) and hill.svg (the hillside that rises over it on scroll).
 import { writeFileSync } from "node:fs";
 
 const W = 1600;
@@ -126,7 +126,6 @@ function canoe(x, y, s = 1) {
 <path stroke="${INK}" stroke-width="2.6" d="M118-52L78 26M103-20l8-14"/><path fill="${SUN}" stroke="${INK}" stroke-width="2" d="M36 5v-15h18v16zM56 6v-22h20v22z"/></g>`;
 }
 
-const PLACES = [];
 /** Engraved foliage: ink blobs with paper flecks on the lit side. */
 function bush(cx, cy, r) {
   let ink = "";
@@ -167,8 +166,6 @@ function palm(x, y, lean, s) {
   return `<path stroke="${INK}" stroke-width="10" fill="none" d="M${x} ${y}Q${x} ${(y + H) / 2} ${bx} ${H}"/><path stroke="${PAPER}" stroke-width="1.5" d="${rings}"/>
 <path stroke="${INK}" stroke-width="2.6" d="${ribs}"/><path stroke="${INK}" stroke-width="2.2" d="${leaves}"/><circle cx="${x - 5}" cy="${y + 7}" r="5" fill="${SUN}" stroke="${INK}" stroke-width="2"/><circle cx="${x + 6}" cy="${y + 8}" r="5" fill="${SUN}" stroke="${INK}" stroke-width="2"/>`;
 }
-const lamp = (x, y, dir) =>
-  `<path fill="none" stroke="${INK}" stroke-width="3.4" d="M${x} ${H}V${y + 16}q0-16 ${dir * 16}-16h${dir * 22}"/><path fill="${INK}" d="M${x + dir * 34} ${y - 3}h${dir * 26}l${-dir * 4} 8h${-dir * 20}z"/>`;
 const bird = (x, y, s) => `M${x} ${y}q${6 * s}-${7 * s} ${12 * s} 0q${6 * s}-${7 * s} ${12 * s} 0`;
 const spark = (x, y, r = 9) => `M${x} ${y - r}q1 ${r - 1} ${r} ${r}q-${r - 1} 1-${r} ${r}q-1-${r - 1}-${r}-${r}q${r - 1}-1 ${r}-${r}z`;
 
@@ -213,17 +210,60 @@ const back =
   `<path stroke="${INK}" stroke-width="2.4" d="${bird(668, 226, 1)}${bird(708, 244, 0.7)}${bird(1096, 158, 0.9)}${bird(1064, 180, 0.6)}"/>` +
   `<path stroke="${BLUE}" stroke-width="2" d="${spark(52, 74)}${spark(278, 122)}${spark(1420, 96)}${spark(1548, 58, 7)}"/>`;
 
-// ---------- Front ----------
-const front =
-  lamp(300, 268, 1) +
-  lamp(1330, 236, -1) +
-  tree(44, 474, 46) +
-  palm(150, 384, 26, 78) +
-  tree(236, 512, 36) +
-  tree(430, 520, 32) +
-  tree(1366, 512, 38) +
-  palm(1462, 366, -22, 84) +
-  tree(1560, 470, 50);
+// ---------- Hill ----------
+const HILL = "#ffb884";
+const HILL_H = 680;
+const SOLID = 530; // below this the hill breaks up into dots
+/** Skyline of the hill: high shoulders, low in the middle. `d` moves it down the slope. */
+const ridge = (x, d = 0) => {
+  const t = (x - 880) / 880;
+  return 292 - 104 * Math.abs(t) ** 1.7 + Math.sin(x / 90) * 5 + Math.sin(x / 37) * 2 + d * (1 + t * 0.18);
+};
+const along = (d, x1 = -10, x2 = W + 10, step = 20) => {
+  let p = "";
+  for (let x = x1; x <= x2; x += step) p += `${p ? "L" : "M"}${n(x)} ${n(ridge(x, d))}`;
+  return p;
+};
+const dissolve = {};
+for (let y = SOLID, r = 0; y < HILL_H; y += 7, r++) {
+  const size = 11.5 * (1 - (y - SOLID) / (HILL_H - SOLID)) ** 0.8;
+  if (size > 0.9) for (let x = (r % 2) * 4; x <= W; x += 8) dot(dissolve, HILL, size, x, y);
+}
+let folds = "";
+for (const [d, x1, x2] of [[34, 60, 520], [52, 700, 1180], [70, 1240, 1560], [96, 240, 760], [128, 900, 1420], [160, 40, 420], [190, 560, 1000], [214, 1120, 1540]])
+  folds += along(d, x1, x2);
+let grass = "";
+let lit = "";
+const flowers = {};
+for (let i = 0; i < 620; i++) {
+  const x = between(0, W);
+  const y = ridge(x, 14 + rnd() ** 0.8 * 270);
+  if (y > SOLID + 40) continue;
+  const h = 6 + ((y - 190) / 340) * 16;
+  for (let k = -1; k <= 1; k++) grass += `M${n(x + k * 2.4)} ${n(y)}q${n(k * 1.5)} ${n(-h * 0.6)} ${n(k * h * 0.36 + 2)} ${n(-h + Math.abs(k) * 3)}`;
+  if (i % 3 === 0) lit += `M${n(x + 14)} ${n(y - 2)}l${n(between(8, 22))} ${n(between(-2, 2))}`;
+  if (i % 7 === 0) dot(flowers, i % 2 ? BLUE : PAPER, 5.5, x + 6, y - h - 1);
+}
+const milestone = (x, y) =>
+  `<g transform="translate(${x} ${y})" stroke="${INK}" stroke-width="2.4"><path fill="${PAPER}" d="M-20 0v-40q0-20 20-20t20 20V0z"/><path fill="${SUN}" d="M-20-38q0-22 20-22t20 22z"/></g>
+<path fill="none" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" d="M${x - 12} ${y - 26}v14h6M${x - 3} ${y - 12}l4-14 4 14m-7-5h6M${x + 14} ${y - 24}q-6-4-7 5t7 6v-5h-3"/>`;
+
+const hill =
+  tree(150, 168, 46) +
+  tree(52, 138, 62) +
+  palm(268, 78, 30, 82) +
+  tree(1448, 150, 42) +
+  tree(1552, 118, 64) +
+  palm(1346, 66, -28, 86) +
+  `<path fill="${PAPER}" d="M-10 ${SOLID - 4}H${W + 10}V${HILL_H + 4}H-10z"/>` + // hides the city behind the dots
+  flush(dissolve) +
+  `<path fill="${HILL}" d="${along(0)}V${SOLID}H-10z"/>` +
+  `<path stroke="${INK}" stroke-width="3" stroke-linejoin="round" d="${along(0)}"/>` +
+  `<path stroke="${INK}" stroke-width="1.6" stroke-dasharray="46 9 14 9" d="${folds}"/>` +
+  `<path stroke="${PAPER}" stroke-width="2.2" d="${lit}"/>` +
+  milestone(1030, 334) +
+  `<path stroke="${INK}" stroke-width="1.7" d="${grass}"/>` +
+  flush(flowers);
 
 writeFileSync("public/art/skyline.svg", svg(back));
-writeFileSync("public/art/skyline-front.svg", svg(front));
+writeFileSync("public/art/hill.svg", svg(hill).replace(`0 0 ${W} ${H}`, `0 0 ${W} ${HILL_H}`));
