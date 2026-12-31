@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { RevealOnScroll } from "@/components/Effects";
+import { StickyButtons } from "@/components/StickyButtons";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { site, whatsappLink } from "@/content/site";
 import "./globals.css";
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <WhatsAppIcon size={28} />
         </a>
         <RevealOnScroll />
+        <StickyButtons />
       </body>
     </html>
   );

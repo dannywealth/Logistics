@@ -59,6 +59,8 @@ for small data. Colours, radii and fonts are variables at the top of `src/app/gl
   are in `public/objects`, drawn by `scripts/objects`.
 - Hero scroll: the page holds while a hillside rises over the city and the text blurs (`src/components/HeroScroll.tsx`).
   The length of the hold is the `180svh` on `.hero-scroll`. Skipped on very short screens and with reduced motion.
+- Main buttons (`.btn-primary`): glossy black, lowercase by CSS. Strands stick to the mouse, stretch and snap
+  (`src/components/StickyButtons.tsx`). The glove cursors in `public/cursors` are drawn by `scripts/cursors.mjs`.
 - With reduced motion on, vehicles stand still, scenes and cartons show their final state, and headings stay as text.
 
 ## Photography

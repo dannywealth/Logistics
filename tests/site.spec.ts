@@ -214,3 +214,28 @@ test("hero holds while the hill rises, and stays still with reduced motion", asy
   await page.reload();
   expect(await page.locator(".hero-scroll").evaluate((e) => e.clientHeight - e.firstElementChild!.clientHeight)).toBe(0);
 });
+
+test("main buttons stick to the mouse, let go, and still work", async ({ page }) => {
+  await page.goto("/");
+  const button = page.locator(".hero").getByRole("link", { name: "Book a delivery" });
+  const root = page.locator("html");
+  const box = (await button.boundingBox())!;
+  const x = box.x + box.width / 2;
+  const pull = async () => {
+    await page.mouse.move(x, box.y + box.height / 2, { steps: 3 });
+    await page.mouse.move(x, box.y + box.height + 40, { steps: 6 });
+  };
+  await expect(async () => {
+    await pull();
+    await expect(root).toHaveAttribute("data-stuck", "", { timeout: 500 });
+  }).toPass();
+  // Left alone, the strands snap and the canvas is put away.
+  await expect(root).not.toHaveAttribute("data-stuck", "", { timeout: 9000 });
+  await expect(page.locator(".strands")).toHaveAttribute("width", "0");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await pull();
+  await expect(root).not.toHaveAttribute("data-stuck", "");
+  await button.click();
+  await expect(page).toHaveURL(/#book$/);
+});

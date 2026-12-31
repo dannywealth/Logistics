@@ -195,9 +195,53 @@ svg {
   width: 20px;
   height: 20px;
 }
+/* Glossy black coating. StickyButtons.tsx adds the strands and moves --gx, --gy to the cursor. */
 .btn-primary {
-  background: var(--navy);
+  --gx: 78%;
+  --gy: 0%;
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(60% 40% at 50% 112%, #34363f, transparent),
+    linear-gradient(#1f2026, #0a0a0c 32% 74%, #15161b);
   color: var(--white);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  text-transform: lowercase;
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.42), inset 0 -1px 1px rgb(255 255 255 / 0.16),
+    inset 0 -5px 9px rgb(150 160 200 / 0.16), 0 1px 2px rgb(10 10 12 / 0.4), 0 12px 20px -8px rgb(10 10 12 / 0.38);
+}
+/* Reflections: a window along the top, and a bent one that follows the cursor */
+.btn-primary::before,
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+}
+.btn-primary::before {
+  inset: 3px 16px auto;
+  height: 34%;
+  background: linear-gradient(100deg, transparent 4%, rgb(196 206 240 / 0.5) 14% 40%, transparent 47% 60%, rgb(214 200 240 / 0.3) 65% 82%, transparent 92%);
+  -webkit-mask: linear-gradient(#000, transparent);
+  mask: linear-gradient(#000, transparent);
+}
+.btn-primary::after {
+  background: radial-gradient(70px 44px at var(--gx) var(--gy), rgb(10 10 12 / 0.2) 30%, rgb(178 190 232 / 0.42) 62%, rgb(196 176 214 / 0.2) 76%, transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.btn-primary[data-pulled]::after {
+  opacity: 1;
+}
+.strands {
+  position: fixed;
+  z-index: 45;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 .btn-outline {
   border-color: var(--navy);
@@ -213,13 +257,24 @@ svg {
   padding-inline: 34px;
   font-size: 1rem;
 }
+.btn-primary.btn-large {
+  font-size: 1.25rem;
+}
 .btn[aria-disabled="true"] {
   cursor: progress;
 }
 @media (hover: hover) {
-  .btn-primary:hover {
-    background: var(--orange);
-    color: var(--navy);
+  .btn-primary:hover::after {
+    opacity: 1;
+  }
+  .btn-primary {
+    cursor: url("/cursors/hand.png") 16 4, pointer;
+    cursor: image-set(url("/cursors/hand.png") 1x, url("/cursors/hand@2x.png") 2x) 16 4, pointer;
+  }
+  [data-stuck],
+  [data-stuck] :not(input, textarea, select) {
+    cursor: url("/cursors/hand-stuck.png") 16 4, pointer !important;
+    cursor: image-set(url("/cursors/hand-stuck.png") 1x, url("/cursors/hand-stuck@2x.png") 2x) 16 4, pointer !important;
   }
   .btn-outline:hover {
     background: var(--navy);
