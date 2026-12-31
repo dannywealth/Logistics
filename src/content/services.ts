@@ -13,8 +13,8 @@ export const services: Service[] = [
     title: "Nationwide Delivery",
     description: "Reliable package transportation across major Nigerian cities and states.",
     image: "/images/truck.webp",
-    alt: "White delivery truck on an open highway",
-    focus: "20% 60%",
+    alt: "Yellow long-haul truck loaded with goods on a highway",
+    focus: "68% 60%",
   },
   {
     slug: "ecommerce-fulfilment",
@@ -44,6 +44,7 @@ export const services: Service[] = [
     title: "Warehousing and Distribution",
     description: "Secure storage, inventory management and organised distribution solutions.",
     image: "/images/warehouse.webp",
-    alt: "Orange forklift beside racks of packed goods in a warehouse",
+    alt: "Warehouse worker in an orange vest carrying a carton in front of stacked goods",
+    focus: "50% 70%",
   },
 ];

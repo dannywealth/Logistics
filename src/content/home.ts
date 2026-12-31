@@ -19,19 +19,19 @@ export const industries = [
     title: "E-commerce and Retail",
     text: "Order pickup, packaging and doorstep delivery for online and walk-in stores.",
     image: "/images/retail.webp",
-    alt: "Customer paying by phone at a shop counter",
+    alt: "Shopper with a trolley in a Lagos supermarket aisle",
   },
   {
     title: "Fashion and Lifestyle",
     text: "Careful handling for clothing, accessories and seasonal collections.",
     image: "/images/fashion.webp",
-    alt: "Clothing rails in a fashion store",
+    alt: "Smiling tailor working at a sewing machine",
   },
   {
     title: "Healthcare and Pharmaceuticals",
     text: "Dependable movement of supplies for clinics, pharmacies and distributors.",
     image: "/images/healthcare.webp",
-    alt: "Doctor in a white coat using a phone",
+    alt: "Blood pressure check in a Lagos clinic",
   },
   {
     title: "Food and Beverage",

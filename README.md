@@ -46,7 +46,7 @@ on the server. Add rate limiting or bot protection when you connect the webhooks
 
 ## Photography
 
-Photos are from Unsplash, stored in `public/images`. The hero rider was cut out so it can move
+Photos are from Unsplash and Pexels, stored in `public/images`. The hero rider was cut out so it can move
 separately from the street, and the delivery box was recoloured with the brand mark. Lettering was
 removed from one truck. Replace them with your own vehicles, riders and warehouse when you can,
 keeping the same file names.
