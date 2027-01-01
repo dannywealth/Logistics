@@ -27,7 +27,7 @@ const book = (
     </div>
     <svg className="pen" viewBox="0 0 120 120">
       <path d="M4 116l9-27 18 18z" fill="#f6d9b4" />
-      <path d="M4 116l4-12 8 8z" fill="var(--navy)" />
+      <path d="M4 116l4-12 8 8z" fill="#101d35" />
       <path d="M13 89L88 14l18 18-75 75z" fill="var(--blue)" />
       <path d="M13 89L88 14l6 6-75 75z" fill="#6d7bea" />
       <path d="M80 22l8-8 18 18-8 8z" fill="var(--white)" />

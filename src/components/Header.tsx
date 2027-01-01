@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { nav } from "@/content/site";
 import { Logo } from "./Logo";
+import { ThemeSwitch } from "./ThemeSwitch";
 
 export function Header() {
   const pathname = usePathname();
@@ -51,6 +52,7 @@ export function Header() {
           <ul>{links}</ul>
         </nav>
         <div className="header-actions">
+          <ThemeSwitch />
           <Link href="/login" className="header-login">
             Login
           </Link>
@@ -79,6 +81,7 @@ export function Header() {
             </Link>
           </li>
         </ul>
+        <ThemeSwitch label />
         <Link href="/#book" className="btn btn-primary" onClick={close}>
           Book a delivery
         </Link>

@@ -239,3 +239,21 @@ test("main buttons stick to the mouse, let go, and still work", async ({ page })
   await button.click();
   await expect(page).toHaveURL(/#book$/);
 });
+
+test("dark mode switches on, is remembered, and switches off", async ({ page, isMobile }) => {
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await page.goto("/");
+  expect(await background()).toBe("rgb(255, 255, 255)");
+  const flip = async (to: string) => {
+    if (isMobile || page.viewportSize()!.width < 1100) await page.getByRole("button", { name: "Open menu" }).click();
+    const control = page.getByRole("switch", { name: "Dark mode" });
+    await control.click();
+    await expect(control).toHaveAttribute("aria-checked", to);
+  };
+  await flip("true");
+  expect(await background()).toBe("rgb(11, 18, 32)");
+  await page.reload();
+  expect(await background()).toBe("rgb(11, 18, 32)");
+  await flip("false");
+  expect(await background()).toBe("rgb(255, 255, 255)");
+});

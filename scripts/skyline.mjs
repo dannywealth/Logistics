@@ -7,7 +7,7 @@ const H = 560;
 const INK = "#101d35";
 const BLUE = "#3a4bd8";
 const SUN = "#ff8a4c";
-const PAPER = "#f7f6f1";
+const PAPER = "#ffffff";
 
 let seed = 11;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
@@ -265,5 +265,10 @@ const hill =
   `<path stroke="${INK}" stroke-width="1.7" d="${grass}"/>` +
   flush(flowers);
 
-writeFileSync("public/art/skyline.svg", svg(back));
-writeFileSync("public/art/hill.svg", svg(hill).replace(`0 0 ${W} ${H}`, `0 0 ${W} ${HILL_H}`));
+const night = { [INK]: "#b9c6e6", [BLUE]: "#5b69e0", [SUN]: "#ff8a4c", [PAPER]: "#0b1220", [HILL]: "#1b2a49" };
+const save = (name, art) => {
+  writeFileSync(`public/art/${name}.svg`, art);
+  writeFileSync(`public/art/${name}-dark.svg`, art.replace(/#[0-9a-f]{6}/g, (c) => night[c] ?? c));
+};
+save("skyline", svg(back));
+save("hill", svg(hill).replace(`0 0 ${W} ${H}`, `0 0 ${W} ${HILL_H}`));

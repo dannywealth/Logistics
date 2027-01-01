@@ -61,6 +61,8 @@ for small data. Colours, radii and fonts are variables at the top of `src/app/gl
   The length of the hold is the `180svh` on `.hero-scroll`. Skipped on very short screens and with reduced motion.
 - Main buttons (`.btn-primary`): glossy black, lowercase by CSS. Strands stick to the mouse, stretch and snap
   (`src/components/StickyButtons.tsx`). The glove cursors in `public/cursors` are drawn by `scripts/cursors.mjs`.
+- Light and dark: colours are variables at the top of `globals.css`, with the dark values under `[data-theme="dark"]`.
+  Light is the default; `src/components/ThemeSwitch.tsx` saves the visitor's choice on their device.
 - With reduced motion on, vehicles stand still, scenes and cartons show their final state, and headings stay as text.
 
 ## Photography

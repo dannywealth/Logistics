@@ -31,11 +31,17 @@ export function Hero() {
       </div>
       <div className="panorama" data-hero="city" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/art/skyline.svg" alt="" width={1600} height={560} fetchPriority="high" />
+        <img className="only-light" src="/art/skyline.svg" alt="" width={1600} height={560} fetchPriority="high" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="only-dark" src="/art/skyline-dark.svg" alt="" width={1600} height={560} loading="lazy" />
         <Traffic />
       </div>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="hill" data-hero="hill" src="/art/hill.svg" alt="" width={1600} height={680} fetchPriority="high" />
+      <div className="hill" data-hero="hill" aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="only-light" src="/art/hill.svg" alt="" width={1600} height={680} fetchPriority="high" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="only-dark" src="/art/hill-dark.svg" alt="" width={1600} height={680} loading="lazy" />
+      </div>
     </HeroScroll>
   );
 }

@@ -14,13 +14,16 @@ export const metadata: Metadata = {
   openGraph: { siteName: site.fullName, locale: "en_NG", type: "website", images: ["/images/same-day.webp"] },
 };
 
-export const viewport: Viewport = { themeColor: "#f7f6f1" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
+
+// Runs before the page paints, so a saved dark theme never flashes white.
+const startScript = `document.documentElement.classList.add('js');try{if(localStorage.theme==='dark')document.documentElement.dataset.theme='dark'}catch{}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-NG" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: startScript }} />
       </head>
       <body>
         <a href="#main" className="skip">

@@ -10,7 +10,7 @@ from PIL import Image, ImageFilter, ImageOps
 
 INKS = {"ink": (16, 29, 53), "blue": (58, 75, 216)}
 ORANGE = (255, 107, 36)
-PAPER = np.array((247, 246, 241.0))
+PAPER = np.array((255, 255, 255.0))
 CELL = 6  # distance between dots
 K = 2  # supersampling
 

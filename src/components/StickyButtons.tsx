@@ -10,7 +10,6 @@ import { useEffect, useRef } from "react";
 const STRANDS = 13;
 const NODES = 9;
 const STEP = 1 / 90;
-const INK = "#0a0a0c";
 
 type Point = { x: number; y: number; px: number; py: number };
 type Strand = {
@@ -75,6 +74,7 @@ export function StickyButtons() {
     let before = 0;
     let owed = 0;
     // Seconds since the cursor last touched the button. The strands tire and snap one by one.
+    let ink = "";
     let apart = 0;
     const mouse = { x: 0, y: 0 };
     // How far the button is dragged after the cursor.
@@ -112,6 +112,7 @@ export function StickyButtons() {
         strands = strands.filter((s) => s.held === "finger");
       }
       button = b;
+      ink = getComputedStyle(b).getPropertyValue("--goo");
       const box = b.getBoundingClientRect();
       const edge = outline(box);
       const near = edge.nearest(mouse.x, mouse.y);
@@ -254,7 +255,7 @@ export function StickyButtons() {
       }
       c.restore();
 
-      c.strokeStyle = c.fillStyle = INK;
+      c.strokeStyle = c.fillStyle = ink;
       // Fine webs between neighbouring strands
       c.lineWidth = 0.6;
       c.beginPath();
