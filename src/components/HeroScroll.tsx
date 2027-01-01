@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 /**
- * Holds the hero in place while the hill rises over the city and the text blurs, then lets go.
+ * Holds the hero in place while the hill rises over the map and the text blurs, then lets go.
  * CSS decides when the hero is pinned (.hero-scroll is taller than .hero); without that, nothing moves.
  */
 export function HeroScroll({ children }: { children: ReactNode }) {
@@ -12,7 +12,8 @@ export function HeroScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
     const el = track.current!;
     const part = (name: string) => el.querySelector<HTMLElement>(`[data-hero="${name}"]`)!;
-    const [copy, city, hill] = ["copy", "city", "hill"].map(part);
+    const [copy, scenery, hill] = ["copy", "stage", "hill"].map(part);
+    const blurred = [copy, ...el.querySelectorAll<HTMLElement>('[data-hero="word"]')];
     const header = document.querySelector<HTMLElement>(".header");
     let shown = -1;
     let frame = 0;
@@ -26,8 +27,9 @@ export function HeroScroll({ children }: { children: ReactNode }) {
       shown = shown < 0 || Math.abs(target - shown) < 0.002 ? target : shown + (target - shown) * 0.3;
       const blur = Math.max(0, shown - 0.3) / 0.7;
       hill.style.setProperty("--rise", String(shown));
-      city.style.translate = shown ? `0 ${shown * 9}%` : "";
-      copy.style.filter = blur ? `blur(${(blur * 9).toFixed(2)}px)` : "";
+      scenery.style.translate = shown ? `0 ${shown * 9}%` : "";
+      const filter = blur ? `blur(${(blur * 9).toFixed(2)}px)` : "";
+      for (const b of blurred) if (b.style.filter !== filter) b.style.filter = filter;
       if (shown !== target) frame = requestAnimationFrame(draw);
     }
     const queue = () => {

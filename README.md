@@ -27,7 +27,7 @@ All business content is in `src/content`.
 
 Changing the name updates the logo text, footer wordmark, titles and copy. The mark is in
 `src/components/Logo.tsx`; it is also part of `same-day.webp`, its halftone print, and the truck
-in `src/components/Traffic.tsx`.
+on the truck and lorry in `scripts/objects/scene.js`.
 
 ## Connect a backend
 
@@ -48,17 +48,18 @@ on the server. Add rate limiting or bot protection when you connect the webhooks
 
 ## Look
 
-Off-white paper, navy ink, orange and blue. Instrument Serif for headings, Manrope for text, Geist Mono
+White paper, navy ink, orange and blue. Instrument Serif for headings, Manrope for text, Geist Mono
 for small data. Colours, radii and fonts are variables at the top of `src/app/globals.css`.
 
-- Hero panorama: drawn by `node scripts/skyline.mjs`, which writes `public/art/skyline*.svg`. The moving
-  vehicles are in `src/components/Traffic.tsx`.
+- Hero: the big word, map and vehicles are in `src/components/HeroStage.tsx`. Roads, cities, vehicles and their
+  starting points are lists in `src/components/heroRoutes.ts`. The vehicles are sprite strips in `public/vehicles`
+  (13 headings each), drawn by `scripts/objects`. The deliveries on the map are decoration, not live data.
 - Final section cartons: positions and landing spots are the list at the top of `src/components/FinalCta.tsx`.
 - How it works: four animated scenes in `src/components/HowItWorks.tsx`. They play on scroll and replay on hover.
 - Main headings: letters turn into 3D objects under a mouse pointer (`src/components/PlayText.tsx`). The objects
   are in `public/objects`, drawn by `scripts/objects`.
-- Hero scroll: the page holds while a hillside rises over the city and the text blurs (`src/components/HeroScroll.tsx`).
-  The length of the hold is the `180svh` on `.hero-scroll`. Skipped on very short screens and with reduced motion.
+- Hero scroll: the page holds while a hillside rises over the map and the text blurs (`src/components/HeroScroll.tsx`).
+  The hillside is drawn by `node scripts/hill.mjs`. The length of the hold is the `180svh` on `.hero-scroll`. Skipped on very short screens and with reduced motion.
 - Main buttons (`.btn-primary`): glossy black, lowercase by CSS. Strands stick to the mouse, stretch and snap
   (`src/components/StickyButtons.tsx`). The glove cursors in `public/cursors` are drawn by `scripts/cursors.mjs`.
 - Light and dark: colours are variables at the top of `globals.css`, with the dark values under `[data-theme="dark"]`.

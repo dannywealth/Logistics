@@ -195,6 +195,34 @@ test("heading letters turn into objects under the mouse and come back", async ({
   await expect(heading.locator("[data-on]")).toHaveCount(0);
 });
 
+test("hero vehicles drive, and park with reduced motion", async ({ page }) => {
+  const spots = () => page.locator(".vehicle").evaluateAll((all) => all.map((v) => getComputedStyle(v).left + getComputedStyle(v).top));
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1, name: "Delivering more than packages. Delivering trust." })).toBeVisible();
+  const before = await spots();
+  expect(before).toHaveLength(6);
+  await expect.poll(async () => (await spots()).every((s, i) => s !== before[i])).toBe(true);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  const parked = await spots();
+  await page.waitForTimeout(400);
+  expect(await spots()).toEqual(parked);
+});
+
+test("hero fits the screen on phones and laptops", async ({ page }) => {
+  for (const [width, height] of [[320, 640], [375, 667], [390, 844], [768, 1024], [1280, 640], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    const box = (await page.locator(".track-widget").boundingBox())!;
+    expect(box.y + box.height, `${width}x${height}`).toBeLessThanOrEqual(height);
+    const chat = (await page.locator(".whatsapp-fab").boundingBox())!;
+    const button = (await page.locator(".track-widget .btn").boundingBox())!;
+    const overlaps = button.x + button.width > chat.x && button.y + button.height > chat.y && button.x < chat.x + chat.width;
+    expect(overlaps, `WhatsApp button covers tracking at ${width}x${height}`).toBe(false);
+  }
+});
+
 test("hero holds while the hill rises, and stays still with reduced motion", async ({ page }) => {
   const top = () => page.locator(".hill").evaluate((e) => Math.round(e.getBoundingClientRect().top));
   const heading = page.getByRole("heading", { level: 1 });
@@ -223,7 +251,7 @@ test("main buttons stick to the mouse, let go, and still work", async ({ page })
   const x = box.x + box.width / 2;
   const pull = async () => {
     await page.mouse.move(x, box.y + box.height / 2, { steps: 3 });
-    await page.mouse.move(x, box.y + box.height + 40, { steps: 6 });
+    await page.mouse.move(x, box.y - 40, { steps: 6 });
   };
   await expect(async () => {
     await pull();
