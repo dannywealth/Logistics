@@ -31,11 +31,6 @@ const mark = (g, x, y, s, a, b) => {
   g.fillStyle = b; g.fill(new Path2D("M15 16h14L17 27H3z"));
   g.restore();
 };
-/** Flat stripe round a body with rounded corners. */
-const band = (w, d, r, h, y) => {
-  const shape = new THREE.Shape(new THREE.Path().absarc(w / 2 - r, d / 2 - r, r, 0, P / 2).absarc(r - w / 2, d / 2 - r, r, P / 2, P).absarc(r - w / 2, r - d / 2, r, P, P * 1.5).absarc(w / 2 - r, r - d / 2, r, P * 1.5, P * 2).getPoints(16));
-  return mesh(new THREE.ExtrudeGeometry(shape, { depth: h, bevelEnabled: false }), INK, 0, y + h / 2, 0, [P / 2, 0, 0]);
-};
 const wheel = (x, y, z, r = 0.3) => group(
   mesh(new THREE.TorusGeometry(r * 0.75, r * 0.3, 20, 40), mat(INK, { roughness: 0.8, clearcoat: 0 }), x, y, z),
   mesh(cyl(r * 0.55, r * 0.55, r * 0.5), mat("#d9dce4", { metalness: 0.6 }), x, y, z, [P / 2, 0, 0]),
@@ -95,8 +90,8 @@ const objects = {
     const g = group(
       mesh(box(3, 1.05, 1.3, 0.2), YELLOW, 0, -0.15),
       mesh(box(2.5, 0.85, 1.2, 0.24), YELLOW, -0.14, 0.62),
-      band(3.03, 1.33, 0.22, 0.09, 0.12),
-      band(3.03, 1.33, 0.22, 0.09, -0.12),
+      mesh(box(3.03, 0.1, 1.33, 0.04), INK, 0, 0.12),
+      mesh(box(3.03, 0.1, 1.33, 0.04), INK, 0, -0.12),
       ...[-0.95, -0.2, 0.52].map((x) => mesh(box(0.6, 0.42, 1.23, 0.08), glass, x, 0.66)),
       mesh(box(0.1, 0.5, 0.95, 0.05), glass, 1.08, 0.66),
       ...[0.42, -0.42].map((z) => mesh(ball(0.13), mat("#fff6d8", { emissive: "#ffe9a0", emissiveIntensity: 0.5 }), 1.47, -0.3, z)),
@@ -192,77 +187,6 @@ const objects = {
   },
 };
 
-// Road vehicles for the hero, facing +x with the ground at y = -1. Each is rendered from many headings.
-const shine = () => mat("#1b2440", { clearcoat: 1, roughness: 0.08 });
-const lamps = (x, y, z) => [z, -z].map((k) => mesh(ball(0.11), mat("#fff6d8", { emissive: "#ffe9a0", emissiveIntensity: 0.5 }), x, y, k));
-const logo = (size, x, y, z, a, b) => [
-  mesh(new THREE.PlaneGeometry(size, size), picture(256, 256, (c) => mark(c, 0, 0, 8, a, b)), x, y, z),
-  // Mirrored on the far side so the arrow still points forward
-  mesh(new THREE.PlaneGeometry(size, size), picture(256, 256, (c) => { c.translate(256, 0); c.scale(-1, 1); mark(c, 0, 0, 8, a, b); }), x, y, -z, [0, P, 0]),
-];
-const vehicles = {
-  truck: () => objects.truck(),
-  danfo: () => objects.danfo(),
-  lorry: () => group(
-    mesh(box(3.5, 1.65, 1.35, 0.07), WHITE, -0.95, 0.42),
-    mesh(box(3.52, 0.34, 1.37, 0.05), BLUE, -0.95, -0.2),
-    ...logo(1.05, -0.95, 0.62, 0.682, ORANGE, NAVY),
-    mesh(box(1, 1.45, 1.28, 0.18), BLUE, 1.5, 0.2),
-    mesh(box(0.55, 0.28, 1.1, 0.12), BLUE, 1.38, 1.02),
-    mesh(box(0.46, 0.44, 1.31, 0.08), shine(), 1.6, 0.5),
-    mesh(box(0.08, 0.5, 1.04, 0.04), shine(), 1.98, 0.48),
-    ...lamps(1.98, -0.24, 0.46),
-    mesh(box(4.4, 0.16, 1.1, 0.05), INK, -0.35, -0.52),
-    ...[-2.25, -1.6, 0.75, 1.5].flatMap((x) => [0.58, -0.58].map((z) => wheel(x, -0.68, z, 0.32))),
-  ),
-  car: () => group(
-    mesh(box(2.9, 0.62, 1.3, 0.24), ORANGE, 0, -0.38),
-    mesh(box(1.55, 0.66, 1.14, 0.28), ORANGE, -0.16, 0.1),
-    mesh(box(0.62, 0.36, 1.17, 0.09), shine(), -0.5, 0.13),
-    mesh(box(0.56, 0.36, 1.17, 0.09), shine(), 0.18, 0.13),
-    mesh(box(0.1, 0.38, 0.92, 0.05), shine(), 0.6, 0.12, 0, [0, 0, 0.42]),
-    mesh(box(0.1, 0.36, 0.9, 0.05), shine(), -0.92, 0.13, 0, [0, 0, -0.3]),
-    ...lamps(1.42, -0.36, 0.42),
-    mesh(box(0.9, 0.44, 0.8, 0.05), "#d98b4a", -0.16, 0.66),
-    mesh(box(0.16, 0.45, 0.82, 0.02), "#f6d9b4", -0.16, 0.66),
-    ...[-0.88, 0.88].flatMap((x) => [0.6, -0.6].map((z) => wheel(x, -0.69, z, 0.31))),
-  ),
-  bicycle: () => {
-    const frame = mat(BLUE, { metalness: 0.3 });
-    const skin = mat("#6b3f25", { roughness: 0.55, clearcoat: 0.1 });
-    const shirt = mat(ORANGE, { roughness: 0.6, clearcoat: 0.1 });
-    const jeans = mat(NAVY, { roughness: 0.7, clearcoat: 0 });
-    const hoop = (x) => [
-      mesh(new THREE.TorusGeometry(0.47, 0.07, 18, 60), mat(INK, { roughness: 0.8, clearcoat: 0 }), x, -0.46, 0),
-      mesh(new THREE.TorusGeometry(0.4, 0.025, 12, 60), mat("#d9dce4", { metalness: 0.6 }), x, -0.46, 0),
-      ...[0, 1, 2, 3].map((k) => mesh(cyl(0.012, 0.012, 0.8, 8), mat("#d9dce4"), x, -0.46, 0, [0, 0, (k * P) / 4])),
-    ];
-    return group(
-      ...hoop(-0.85), ...hoop(0.85),
-      tube([[-0.85, -0.46, 0], [-0.45, -0.48, 0], [-0.05, -0.5, 0]], 0.045, frame),
-      tube([[-0.05, -0.5, 0], [-0.18, -0.1, 0], [-0.32, 0.28, 0]], 0.05, frame),
-      tube([[-0.05, -0.5, 0], [0.3, -0.1, 0], [0.62, 0.24, 0]], 0.05, frame),
-      tube([[-0.28, 0.16, 0], [0.16, 0.2, 0], [0.62, 0.24, 0]], 0.05, frame),
-      tube([[0.58, 0.42, 0], [0.7, 0, 0], [0.85, -0.46, 0]], 0.045, frame),
-      tube([[0.52, 0.48, 0.34], [0.6, 0.5, 0.16], [0.6, 0.5, -0.16], [0.52, 0.48, -0.34]], 0.04, INK),
-      mesh(box(0.4, 0.1, 0.22, 0.05), INK, -0.34, 0.34),
-      // Rider
-      tube([[-0.3, 0.44, 0], [-0.18, 0.8, 0], [0.02, 1.12, 0]], 0.25, shirt),
-      ...[0.17, -0.17].flatMap((z, i) => [
-        tube([[-0.26, 0.42, z], [0.2, i ? 0.2 : 0.34, z], [i ? 0.06 : 0.14, i ? -0.32 : -0.12, z], [i ? -0.02 : 0.05, i ? -0.64 : -0.36, z]], 0.115, jeans),
-        mesh(box(0.34, 0.12, 0.17, 0.05), WHITE, i ? 0.05 : 0.12, i ? -0.72 : -0.44, z),
-        tube([[0.02, 1.06, z * 1.4], [0.28, 0.78, z * 1.9], [0.54, 0.54, z * 1.8]], 0.08, skin),
-      ]),
-      mesh(ball(0.25), skin, 0.16, 1.5),
-      mesh(ball(0.31, 0, P * 2, 0, P * 0.55), mat(WHITE, { clearcoat: 1, side: THREE.DoubleSide }), 0.13, 1.54, 0, [0, 0, -0.1]),
-      // Delivery bag
-      mesh(box(0.8, 0.8, 0.84, 0.08), ORANGE, -0.84, 0.72),
-      mesh(box(0.82, 0.1, 0.86, 0.03), NAVY, -0.84, 0.98),
-      ...logo(0.5, -0.84, 0.66, 0.425, WHITE, NAVY),
-    );
-  },
-};
-
 const SIZE = 640;
 const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
 renderer.setSize(SIZE, SIZE);
@@ -294,44 +218,4 @@ window.renderObject = (name) => {
   cam.position.set(c.x, c.y, c.z + s.z / 2 + 9);
   renderer.render(scene, cam);
   return renderer.domElement.toDataURL("image/png");
-};
-
-// One square frame per heading, in degrees clockwise on screen (0 drives right, positive drives down).
-// The camera looks down at 35 degrees. The wheels touch the ground 68% of the way down the frame.
-const PITCH = (35 * P) / 180;
-window.vehicleNames = Object.keys(vehicles);
-window.renderVehicle = (name, headings, size) => {
-  const scene = new THREE.Scene();
-  scene.environment = env;
-  scene.environmentIntensity = 0.8;
-  const key = new THREE.DirectionalLight("#fff4e6", 2.3);
-  key.position.set(-2, 9, 3.4);
-  key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048);
-  key.shadow.normalBias = 0.03;
-  key.shadow.radius = 6;
-  Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 });
-  const o = vehicles[name]();
-  o.rotation.set(0, 0, 0);
-  o.traverse((m) => { if (m.isMesh) m.castShadow = m.receiveShadow = !m.material.transparent; });
-  const ground = mesh(new THREE.PlaneGeometry(12, 12), new THREE.ShadowMaterial({ opacity: 0.2 }), 0, -1.02, 0, [-P / 2, 0, 0]);
-  ground.receiveShadow = true;
-  scene.add(key, o, ground);
-  const s = new THREE.Box3().setFromObject(o, true).getSize(new THREE.Vector3());
-  const half = Math.max(Math.hypot(s.x, s.z) / 2 + 0.32, 2.12);
-  const floor = -Math.cos(PITCH);
-  const cam = new THREE.OrthographicCamera(-half, half, floor + half * 1.36, floor - half * 0.64, 0.1, 60);
-  cam.position.set(0, Math.sin(PITCH) * 20, Math.cos(PITCH) * 20);
-  cam.lookAt(0, 0, 0);
-  renderer.setSize(size, size);
-  const strip = document.createElement("canvas");
-  strip.width = size * headings.length;
-  strip.height = size;
-  headings.forEach((deg, i) => {
-    const a = (deg * P) / 180;
-    o.rotation.y = Math.atan2(-Math.sin(a) / Math.sin(PITCH), Math.cos(a));
-    renderer.render(scene, cam);
-    strip.getContext("2d").drawImage(renderer.domElement, i * size, 0);
-  });
-  return { url: strip.toDataURL("image/png"), half };
 };

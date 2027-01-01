@@ -406,6 +406,9 @@ svg {
   -webkit-mask: radial-gradient(circle, #000 1.25px, transparent 1.6px) 0 0 / 7px 7px;
   mask: radial-gradient(circle, #000 1.25px, transparent 1.6px) 0 0 / 7px 7px;
 }
+:root:not([data-theme="dark"]) .hero .dot-strip {
+  background: #000;
+}
 .dot-strip i {
   display: block;
   width: 100%;
@@ -639,26 +642,14 @@ body:has(.hero) .header:not([data-past-hero]) .header-bar {
 
 /* ---------- Hero ---------- */
 .hero {
-  /* --u is the size of the big word. It fills the width unless the text below needs the height. */
-  --u: clamp(96px, min(17.4vw, (100svh - 420px) / 2.3), 330px);
   position: relative;
   display: flex;
   flex-direction: column;
   min-height: 100svh;
-  padding-top: 76px;
+  padding-top: 72px;
   overflow: clip;
 }
-@media (max-height: 799px) {
-  .hero {
-    --u: clamp(96px, min(17.4vw, (100svh - 344px) / 2.3), 330px);
-  }
-}
-@media (max-aspect-ratio: 1/1) {
-  .hero {
-    --u: clamp(46px, min(21.5vw, (100svh - 484px) / 3.55), 330px);
-  }
-}
-/* Pinned stretch: the hill rises over the map while the page is held */
+/* Pinned stretch: the hill rises over the city while the page is held */
 @media (min-height: 620px) and (prefers-reduced-motion: no-preference) {
   .js .hero-scroll {
     height: 180svh;
@@ -695,8 +686,7 @@ body:has(.hero) .header:not([data-past-hero]) .header-bar {
   z-index: 1;
   display: grid;
   justify-items: center;
-  margin-bottom: auto;
-  padding-block: clamp(14px, 2.6svh, 32px) 20px;
+  padding-block: clamp(18px, 3svh, 40px) 0;
   text-align: center;
 }
 .eyebrow {
@@ -719,35 +709,20 @@ body:has(.hero) .header:not([data-past-hero]) .header-bar {
   color: var(--ink);
 }
 .hero h1 {
-  margin-top: 8px;
-  font-size: clamp(2.1rem, min(3.7vw, 6.4svh), 3.6rem);
-  line-height: 1;
+  margin-top: 14px;
+  font-size: clamp(2.9rem, min(6vw, 9.6svh), 6rem);
+  line-height: 0.96;
 }
 .hero h1 em {
-  white-space: nowrap;
+  display: block;
 }
 .hero-text {
-  max-width: 60ch;
-  margin: 10px 0 16px;
-  line-height: 1.5;
+  max-width: 56ch;
+  margin: 16px 0 20px;
   text-wrap: balance;
-}
-.hero-actions {
-  display: grid;
-  justify-items: center;
-  gap: 12px;
-  width: 100%;
 }
 .hero .btn-row {
   justify-content: center;
-}
-@media (min-width: 1000px) and (max-height: 799px) {
-  .hero-actions {
-    display: flex;
-    align-items: end;
-    justify-content: center;
-    gap: 36px;
-  }
 }
 .track-widget {
   display: grid;
@@ -755,6 +730,7 @@ body:has(.hero) .header:not([data-past-hero]) .header-bar {
   align-items: end;
   gap: 14px;
   width: min(100%, 460px);
+  margin-top: 18px;
   text-align: left;
 }
 .track-widget-field {
@@ -782,304 +758,60 @@ body:has(.hero) .header:not([data-past-hero]) .header-bar {
   min-height: 44px;
   padding: 8px 18px;
 }
-/* The stage: map, echoes, road, vehicles and solid word, stacked in that order */
-.hero-stage {
+.panorama {
   position: relative;
-  isolation: isolate;
   flex: none;
-  align-self: center;
-  width: calc(var(--u) * 5.6);
-  height: calc(var(--u) * 2.3);
+  left: 50%;
+  width: max(100%, 1080px, 125svh);
   margin-top: auto;
+  transform: translateX(-50%);
 }
-.only-tall {
-  display: none;
-}
-.stage-map {
-  position: absolute;
-  left: 50%;
-  top: 1%;
-  height: 98%;
-  translate: -50%;
-  overflow: visible;
-  fill: var(--ink);
-}
-.stage-deliveries {
-  z-index: 2;
-}
-.stage-dots {
-  fill: none;
-  stroke: var(--blue);
-  stroke-width: 6.5;
-  stroke-linecap: round;
-  opacity: 0.34;
-}
-.stage-hop {
-  fill: none;
-  stroke: var(--blue);
-  stroke-width: 3.4;
-  stroke-linecap: round;
-  stroke-dasharray: 0.1 9;
-}
-.stage-pulse {
-  fill: var(--orange);
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.stage-parcel {
-  display: none;
-  fill: var(--orange);
-  stroke: var(--paper);
-  stroke-width: 3;
-}
-.hero-stage[data-moving] .stage-parcel {
+.panorama img,
+.traffic {
   display: block;
-  animation: hop 7s var(--delay) ease-in-out infinite;
+  width: 100%;
+  height: auto;
 }
-.hero-stage[data-moving] .stage-pulse {
-  animation: arrive 7s var(--delay) linear infinite;
-}
-@keyframes hop {
-  from {
-    offset-distance: 0%;
-  }
-  60%,
-  100% {
-    offset-distance: 100%;
-  }
-  0%,
-  72%,
-  100% {
-    opacity: 0;
-  }
-  8%,
-  62% {
-    opacity: 1;
-  }
-}
-@keyframes arrive {
-  0%,
-  58% {
-    opacity: 0;
-    transform: scale(0.3);
-  }
-  62% {
-    opacity: 0.7;
-  }
-  85%,
-  100% {
-    opacity: 0;
-    transform: scale(1.9);
-  }
-}
-.stage-echo,
-.stage-word {
-  position: absolute;
-  left: 50%;
-  top: calc(50% + var(--u) * (var(--row) * 0.64 - 0.55));
-  translate: -50%;
-  font-size: var(--u);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.075em;
-  padding-right: 0.075em;
-  white-space: nowrap;
-  user-select: none;
-}
-.stage-word {
-  z-index: 4;
-  color: var(--orange);
-}
-.stage-echo {
-  --echo: #fff1e9;
-  --echo-dot: #ffb791;
-  --echo-line: #ffc7ab;
-  z-index: 1;
-}
-/* Outline underneath, dotted fill on top, so overlapping strokes inside the letters stay hidden */
-.stage-echo {
-  color: var(--echo-line);
-  -webkit-text-stroke: 3px var(--echo-line);
-}
-.stage-echo::after {
-  content: attr(data-word);
-  position: absolute;
-  inset: 0 0 -0.3em;
-  color: transparent;
-  -webkit-text-stroke: 0;
-  background: radial-gradient(circle, var(--echo-dot) 1.25px, transparent 1.7px) 0 0 / 7px 7px var(--echo);
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-.stage-echo[data-extra] {
-  display: none;
-}
-[data-theme="dark"] .stage-echo {
-  --echo: #141d31;
-  --echo-dot: #4a3a3c;
-  --echo-line: #5b4038;
-}
-.stage-road,
-.stage-stops {
+.panorama svg {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+}
+.traffic {
   overflow: visible;
 }
-.stage-road {
-  z-index: 5;
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-dasharray: 0.1 8;
-}
-.stage-road[data-behind] {
-  z-index: 2;
-}
-.stage-stops {
-  z-index: 5;
-  fill: var(--ink);
-  font-size: 15px;
-  font-weight: 700;
-  text-anchor: middle;
-}
-.stage-stops text {
-  stroke: var(--paper);
-  stroke-width: 5;
-  stroke-linejoin: round;
-  paint-order: stroke;
-}
-.stage-stops circle:first-child {
-  fill: var(--orange);
-  opacity: 0.3;
-}
 .vehicle {
-  position: absolute;
-  z-index: 6;
-  left: var(--x-wide);
-  top: var(--y-wide);
-  width: calc(var(--u) * var(--size));
-  aspect-ratio: 1;
-  /* The wheels sit 68% down the sprite */
-  margin: calc(var(--u) * var(--size) * -0.68) 0 0 calc(var(--u) * var(--size) * -0.5);
-  background-position: var(--frame-wide) 0;
-  background-size: 1300% 100%;
-  transform-origin: 50% 68%;
-  rotate: var(--tilt-wide);
-  scale: var(--scale-wide);
-  will-change: left, top;
-}
-.vehicle[data-behind] {
-  z-index: 3;
+  animation: drive 38s linear infinite;
 }
 .vehicle-truck {
-  background-image: url("/vehicles/truck.webp");
+  transform: translateX(640px);
+  animation-delay: -16s;
 }
-.vehicle-danfo {
-  background-image: url("/vehicles/danfo.webp");
+.vehicle-van {
+  transform: translateX(1080px);
+  animation-delay: -28s;
 }
-.vehicle-lorry {
-  background-image: url("/vehicles/lorry.webp");
+.vehicle-bike {
+  transform: translateX(316px);
+  animation-delay: -10s;
 }
-.vehicle-car {
-  background-image: url("/vehicles/car.webp");
-}
-.vehicle-bicycle {
-  background-image: url("/vehicles/bicycle.webp");
-}
-@media (max-height: 799px) {
-  .stage-stops {
-    font-size: 20px;
+@keyframes drive {
+  from {
+    transform: translateX(-300px);
+  }
+  to {
+    transform: translateX(1720px);
   }
 }
-@media (max-aspect-ratio: 1/1) {
-  .hero-stage {
-    width: calc(var(--u) * 4.62);
-    height: calc(var(--u) * 3.55);
-  }
-  .only-wide {
-    display: none;
-  }
-  .only-tall {
-    display: block;
-  }
-  .stage-echo[data-extra] {
-    display: block;
-  }
-  .stage-stops {
-    font-size: 12px;
-  }
-  @media (max-height: 740px) {
-    .stage-stops {
-      font-size: 16px;
-    }
-  }
-  .stage-stops text {
-    translate: 0 -5px;
-  }
-  .stage-stops circle {
-    scale: 0.75;
-  }
-  .stage-road {
-    stroke-width: 2;
-    stroke-dasharray: 0.1 6;
-  }
-  .vehicle {
-    left: var(--x-tall);
-    top: var(--y-tall);
-    width: calc(var(--u) * var(--size) * 1.18);
-    margin: calc(var(--u) * var(--size) * -0.8024) 0 0 calc(var(--u) * var(--size) * -0.59);
-    background-position: var(--frame-tall) 0;
-    rotate: var(--tilt-tall);
-    scale: var(--scale-tall);
-  }
-  .vehicle:nth-of-type(3) {
-    display: none;
+@media (min-width: 900px) {
+  .panorama {
+    top: -5.6vw;
   }
 }
 
-/* Phones: the tracking field leaves room for the WhatsApp button beside it */
-@media (max-width: 599px) {
-  .hero .track-widget {
-    justify-self: start;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 10px;
-    width: calc(100% - 66px);
-  }
-  .hero .btn-row {
-    flex-wrap: nowrap;
-    gap: 8px;
-  }
-  .hero .btn-row .btn {
-    padding-inline: clamp(12px, 4.4vw, 22px);
-    white-space: nowrap;
-  }
-  .hero .hero-copy {
-    padding-bottom: 12px;
-  }
-  .hero .track-widget label {
-    white-space: nowrap;
-    margin-bottom: 9px;
-  }
-  .hero .track-widget input {
-    text-overflow: ellipsis;
-  }
-  .hero .track-widget .btn {
-    padding-inline: 12px;
-    font-size: 0.875rem;
-    white-space: nowrap;
-  }
-}
-@media (max-width: 359px) {
-  .hero .eyebrow {
+/* Small phones: keep the tracking button clear of the WhatsApp button */
+@media (max-width: 899px) and (max-height: 700px) {
+  .dot-strip {
     display: none;
-  }
-  .hero .btn-row .btn {
-    padding-inline: 11px;
-    font-size: 0.875rem;
   }
 }
 
