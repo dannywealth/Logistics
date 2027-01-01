@@ -6,7 +6,7 @@ export const site = {
   // Working name. Change it here and the logo, footer wordmark, titles and copy follow.
   name: "Sendam",
   fullName: "Sendam Logistics",
-  url: "https://example.com",
+  url: "https://sendam-logistics.vercel.app",
   description:
     "Logistics, courier, transportation and delivery services across Nigeria for individuals, online stores and businesses.",
 
